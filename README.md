@@ -9,39 +9,39 @@
 ![AWS](https://img.shields.io/badge/AWS-Singapore-FF9900?logo=amazonaws&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-PostGIS-336791?logo=postgresql&logoColor=white)
 
-**Nền tảng thuê xe điện (EV) theo trạm sạc – Web & Mobile**
+**EV rental platform by charging station – Web & Mobile**
 
 </div>
 
 ---
 
-## 📖 Giới thiệu
+## 📖 Overview
 
-**VoltGo** là hệ thống cho thuê xe điện tích hợp theo vị trí trạm sạc. Người dùng có thể tìm xe, đặt thuê, thanh toán qua MoMo và quản lý chuyến đi qua web hoặc ứng dụng di động. Hệ thống hỗ trợ 3 vai trò: **Khách hàng**, **Nhân viên** và **Admin**.
-
----
-
-## ✨ Tính năng chính
-
-| Tính năng | Mô tả |
-|-----------|-------|
-| 🗺️ **Tìm kiếm theo địa lý** | PostGIS + AWS Location Service – tìm xe và trạm sạc gần nhất |
-| 🔐 **Xác thực** | AWS Cognito, OAuth2, JWT – đăng nhập Google, đăng ký, quên mật khẩu |
-| 💳 **Thanh toán** | Tích hợp MoMo – thanh toán online an toàn |
-| 📍 **Bản đồ** | MapLibre GL – hiển thị trạm sạc, xe, tuyến đường |
-| 🚗 **Quản lý xe & trạm** | CRUD xe điện, trạm sạc, lịch sử thuê |
-| 📱 **Web & Mobile** | React Web + React Native (Expo) – trải nghiệm đồng nhất |
-| 🤖 **AI/ML** | Textract (OCR), Rekognition (nhận diện), Bedrock (chat) |
-| 📊 **Dashboard** | Thống kê, báo cáo, quản lý đơn đặt |
+**VoltGo** is an electric vehicle (EV) rental platform integrated with charging station locations. Users can search for vehicles, make bookings, pay via MoMo, and manage trips through web or mobile apps. The system supports three roles: **Customer**, **Staff**, and **Admin**.
 
 ---
 
-## 🛠️ Công nghệ sử dụng
+## ✨ Key Features
+
+| Feature | Description |
+|---------|-------------|
+| 🗺️ **Geo search** | PostGIS + AWS Location Service – find nearby vehicles and charging stations |
+| 🔐 **Authentication** | AWS Cognito, OAuth2, JWT – Google sign-in, registration, forgot password |
+| 💳 **Payment** | MoMo integration – secure online payments |
+| 📍 **Maps** | MapLibre GL – display stations, vehicles, routes |
+| 🚗 **Vehicle & station management** | CRUD for EVs, charging stations, rental history |
+| 📱 **Web & Mobile** | React Web + React Native (Expo) – unified experience |
+| 🤖 **AI/ML** | Textract (OCR), Rekognition (face verification), Bedrock (chat) |
+| 📊 **Dashboard** | Statistics, reports, booking management |
+
+---
+
+## 🛠️ Tech Stack
 
 ### Backend (BE)
 
-| Thành phần | Công nghệ |
-|------------|-----------|
+| Component | Technology |
+|-----------|------------|
 | Framework | Spring Boot 3.4, Java 21 |
 | Database | PostgreSQL + PostGIS (Hibernate Spatial) |
 | Cache | Redis |
@@ -52,18 +52,18 @@
 
 ### Frontend Web (FE/aws-project)
 
-| Thành phần | Công nghệ |
-|------------|-----------|
+| Component | Technology |
+|-----------|------------|
 | Framework | React 18, Vite 7 |
 | UI | Ant Design, Radix UI, TailwindCSS |
-| Bản đồ | MapLibre GL |
+| Maps | MapLibre GL |
 | State | TanStack Query |
 | Animation | GSAP, Framer Motion |
 
 ### Frontend Mobile (FE/mobile)
 
-| Thành phần | Công nghệ |
-|------------|-----------|
+| Component | Technology |
+|-----------|------------|
 | Framework | React Native, Expo 54 |
 | Router | Expo Router (file-based) |
 | Styling | NativeWind (Tailwind) |
@@ -71,7 +71,7 @@
 
 ---
 
-## 📁 Cấu trúc dự án
+## 📁 Project Structure
 
 ```
 voltgo-location-platform/
@@ -83,37 +83,37 @@ voltgo-location-platform/
 │   ├── aws-project/        # Web app (React + Vite)
 │   │   └── client/         # Pages, Components, Services
 │   └── mobile/             # Mobile app (React Native + Expo)
-├── DOCKER_GUIDE.md         # Hướng dẫn build & deploy Docker
-├── voltgo-architecture.png # Sơ đồ kiến trúc AWS
+├── DOCKER_GUIDE.md         # Build & deploy Docker guide
+├── voltgo-architecture.png # AWS architecture diagram
 └── README.md
 ```
 
 ---
 
-## 🚀 Bắt đầu
+## 🚀 Getting Started
 
-### Yêu cầu
+### Prerequisites
 
 - **Java 21**, **Maven 3.9+**
-- **Node.js 18+**, **pnpm** (cho web) hoặc **npm** (cho mobile)
-- **PostgreSQL** với extension PostGIS
+- **Node.js 18+**, **pnpm** (web) or **npm** (mobile)
+- **PostgreSQL** with PostGIS extension
 - **Redis**
-- **Tài khoản AWS** (Cognito, S3, Location Service)
+- **AWS account** (Cognito, S3, Location Service)
 
 ### 1. Backend
 
 ```bash
 cd BE
 
-# Chạy PostgreSQL + Redis
+# Run PostgreSQL + Redis
 docker-compose up -d
 
-# Cấu hình biến môi trường (copy .vscode/launch.json.example → launch.json hoặc dùng .env)
-# Chạy ứng dụng
+# Configure env vars (copy .vscode/launch.json.example → launch.json or use .env)
+# Run application
 ./mvnw spring-boot:run
 ```
 
-API chạy tại: **http://localhost:8080**  
+API runs at: **http://localhost:8080**  
 Swagger UI: **http://localhost:8080/swagger-ui.html**
 
 ### 2. Frontend Web
@@ -124,7 +124,7 @@ pnpm install
 pnpm dev
 ```
 
-Web chạy tại: **http://localhost:5173**
+Web runs at: **http://localhost:5173**
 
 ### 3. Frontend Mobile
 
@@ -138,7 +138,7 @@ npm start
 
 ## 🐳 Docker
 
-Xem hướng dẫn chi tiết tại **[DOCKER_GUIDE.md](./DOCKER_GUIDE.md)** – build image, push lên AWS ECR, chạy production.
+See **[DOCKER_GUIDE.md](./DOCKER_GUIDE.md)** for detailed instructions – build images, push to AWS ECR, run in production.
 
 ```bash
 # Backend
@@ -150,13 +150,13 @@ cd FE/aws-project && docker build -t evrental-frontend:latest .
 
 ---
 
-## ☁️ Kiến trúc AWS
+## ☁️ AWS Architecture
 
-Hệ thống triển khai trên AWS (Singapore) với các thành phần:
+The system is deployed on AWS (Singapore) with:
 
-| Thành phần | Dịch vụ AWS |
-|------------|-------------|
-| CDN & Bảo mật | CloudFront, WAF, ACM |
+| Component | AWS Service |
+|-----------|-------------|
+| CDN & Security | CloudFront, WAF, ACM |
 | Auth | Cognito |
 | API | API Gateway, Private Link |
 | Compute | ECS Fargate, Lambda |
@@ -169,10 +169,10 @@ Hệ thống triển khai trên AWS (Singapore) với các thành phần:
 
 ---
 
-## ⚙️ Biến môi trường (Backend)
+## ⚙️ Environment Variables (Backend)
 
-| Biến | Mô tả |
-|------|-------|
+| Variable | Description |
+|----------|-------------|
 | `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB_NAME` | PostgreSQL |
 | `REDIS_HOST`, `REDIS_PORT` | Redis |
 | `AWS_COGNITO_*` | Cognito User Pool |
@@ -180,7 +180,7 @@ Hệ thống triển khai trên AWS (Singapore) với các thành phần:
 | `AWS_S3_BUCKET_NAME` | S3 bucket |
 | `MOMO_*` | MoMo payment config |
 
-Xem thêm file mẫu: `.vscode/launch.json.example`
+See sample file: `.vscode/launch.json.example`
 
 ---
 
@@ -193,12 +193,12 @@ Xem thêm file mẫu: `.vscode/launch.json.example`
 
 ## 📜 License
 
-Dự án này phục vụ mục đích học tập và nghiên cứu.
+This project is for educational and research purposes.
 
 ---
 
 <div align="center">
 
-**VoltGo** – Thuê xe điện, trải nghiệm hiện đại ⚡
+**VoltGo** – EV rental, modern experience ⚡
 
 </div>
