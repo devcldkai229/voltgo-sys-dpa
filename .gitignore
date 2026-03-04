@@ -1,0 +1,7 @@
+# AI Service - Python virtual environment and local configs
+ai-service/
+
+.fake
+
+# Local IDE configs (contain secrets)
+.vscode/launch.json
