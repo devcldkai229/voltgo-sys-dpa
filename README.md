@@ -1,272 +1,204 @@
-# EV-Station-based-Rental-System
+# ⚡ VoltGo Location Platform
 
-Nền tảng cho thuê xe điện (Electric Vehicle) - Kết nối người dùng với xe điện và trạm sạc.
+<div align="center">
 
-## 🚀 Công nghệ sử dụng
+![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F?logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-Singapore-FF9900?logo=amazonaws&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-PostGIS-336791?logo=postgresql&logoColor=white)
 
-### Frontend
+**Nền tảng thuê xe điện (EV) theo trạm sạc – Web & Mobile**
 
-- **Mobile App**: React Native + Expo (SDK 54)
-- **Navigation**: Expo Router (file-based routing)
-- **UI**: React Native Paper + Custom Theme System
-- **State**: React Context API
-- **Language**: TypeScript
-
-### Backend
-
-- **Spring Boot** (Java)
-- **PostgreSQL** (Database)
-- **Docker** (Containerization)
+</div>
 
 ---
 
-## 📱 Chạy Mobile App
+## 📖 Giới thiệu
 
-### 1. Cài đặt
+**VoltGo** là hệ thống cho thuê xe điện tích hợp theo vị trí trạm sạc. Người dùng có thể tìm xe, đặt thuê, thanh toán qua MoMo và quản lý chuyến đi qua web hoặc ứng dụng di động. Hệ thống hỗ trợ 3 vai trò: **Khách hàng**, **Nhân viên** và **Admin**.
+
+---
+
+## ✨ Tính năng chính
+
+| Tính năng | Mô tả |
+|-----------|-------|
+| 🗺️ **Tìm kiếm theo địa lý** | PostGIS + AWS Location Service – tìm xe và trạm sạc gần nhất |
+| 🔐 **Xác thực** | AWS Cognito, OAuth2, JWT – đăng nhập Google, đăng ký, quên mật khẩu |
+| 💳 **Thanh toán** | Tích hợp MoMo – thanh toán online an toàn |
+| 📍 **Bản đồ** | MapLibre GL – hiển thị trạm sạc, xe, tuyến đường |
+| 🚗 **Quản lý xe & trạm** | CRUD xe điện, trạm sạc, lịch sử thuê |
+| 📱 **Web & Mobile** | React Web + React Native (Expo) – trải nghiệm đồng nhất |
+| 🤖 **AI/ML** | Textract (OCR), Rekognition (nhận diện), Bedrock (chat) |
+| 📊 **Dashboard** | Thống kê, báo cáo, quản lý đơn đặt |
+
+---
+
+## 🛠️ Công nghệ sử dụng
+
+### Backend (BE)
+
+| Thành phần | Công nghệ |
+|------------|-----------|
+| Framework | Spring Boot 3.4, Java 21 |
+| Database | PostgreSQL + PostGIS (Hibernate Spatial) |
+| Cache | Redis |
+| Auth | AWS Cognito, OAuth2 Resource Server, JWT |
+| Cloud | AWS S3, Location Service, STS |
+| Payment | MoMo API |
+| API Docs | SpringDoc OpenAPI (Swagger UI) |
+
+### Frontend Web (FE/aws-project)
+
+| Thành phần | Công nghệ |
+|------------|-----------|
+| Framework | React 18, Vite 7 |
+| UI | Ant Design, Radix UI, TailwindCSS |
+| Bản đồ | MapLibre GL |
+| State | TanStack Query |
+| Animation | GSAP, Framer Motion |
+
+### Frontend Mobile (FE/mobile)
+
+| Thành phần | Công nghệ |
+|------------|-----------|
+| Framework | React Native, Expo 54 |
+| Router | Expo Router (file-based) |
+| Styling | NativeWind (Tailwind) |
+| Camera/Scan | expo-camera, expo-barcode-scanner |
+
+---
+
+## 📁 Cấu trúc dự án
+
+```
+voltgo-location-platform/
+├── BE/                     # Backend Spring Boot
+│   ├── src/main/java/      # Controllers, Services, Repositories
+│   ├── docker-compose.yml  # PostgreSQL + Redis
+│   └── Dockerfile
+├── FE/
+│   ├── aws-project/        # Web app (React + Vite)
+│   │   └── client/         # Pages, Components, Services
+│   └── mobile/             # Mobile app (React Native + Expo)
+├── DOCKER_GUIDE.md         # Hướng dẫn build & deploy Docker
+├── voltgo-architecture.png # Sơ đồ kiến trúc AWS
+└── README.md
+```
+
+---
+
+## 🚀 Bắt đầu
+
+### Yêu cầu
+
+- **Java 21**, **Maven 3.9+**
+- **Node.js 18+**, **pnpm** (cho web) hoặc **npm** (cho mobile)
+- **PostgreSQL** với extension PostGIS
+- **Redis**
+- **Tài khoản AWS** (Cognito, S3, Location Service)
+
+### 1. Backend
 
 ```bash
-# Clone repository
-git clone https://github.com/LeThiYenVi/EV-Station-based-Rental-System.git
+cd BE
 
-# Di chuyển vào thư mục mobile
-cd EV-Station-based-Rental-System/FE/mobile
+# Chạy PostgreSQL + Redis
+docker-compose up -d
 
-# Cài đặt dependencies
+# Cấu hình biến môi trường (copy .vscode/launch.json.example → launch.json hoặc dùng .env)
+# Chạy ứng dụng
+./mvnw spring-boot:run
+```
+
+API chạy tại: **http://localhost:8080**  
+Swagger UI: **http://localhost:8080/swagger-ui.html**
+
+### 2. Frontend Web
+
+```bash
+cd FE/aws-project
+pnpm install
+pnpm dev
+```
+
+Web chạy tại: **http://localhost:5173**
+
+### 3. Frontend Mobile
+
+```bash
+cd FE/mobile
 npm install
-```
-
-### 2. Chạy Development Server
-
-```bash
-# Khởi động Expo dev server
-npx expo start
-
-# Hoặc clear cache trước khi start
-npx expo start --clear
-```
-
-### 3. Xem app trên các thiết bị
-
-Sau khi chạy `npx expo start`, bạn sẽ thấy QR code và menu options:
-
-#### 📱 **Trên điện thoại thật:**
-
-- **Android**: Quét QR code bằng app **Expo Go** (tải trên Google Play)
-- **iOS**: Quét QR code bằng **Camera** app (sẽ mở Expo Go)
-
-#### 💻 **Trên máy tính:**
-
-```
-Press w │ open web
-Press a │ open Android emulator
-Press i │ open iOS simulator (chỉ macOS)
-Press r │ reload app
-Press m │ toggle menu
-Press j │ open debugger
-```
-
-#### 🌐 **Xem trên Web:**
-
-1. Sau khi chạy `npx expo start`
-2. Nhấn `w` (hoặc click "Press w │ open web" trong terminal)
-3. App sẽ mở trong browser tại `http://localhost:8081`
-
-> **Lưu ý**: Web version có thể có một số giới hạn so với native (Android/iOS)
-
-### 4. Xem Layout & Debug
-
-#### **Dev Menu:**
-
-- **Trên điện thoại**: Lắc điện thoại
-- **Android emulator**: Cmd/Ctrl + M
-- **iOS simulator**: Cmd + D
-
-#### **Xem Layout Inspector:**
-
-```bash
-# Sau khi dev menu mở
-→ Toggle Element Inspector
-→ Click vào element bất kỳ để xem style, props
-```
-
-#### **React DevTools:**
-
-```bash
-# Mở React DevTools trong Chrome
-npx react-devtools
-```
-
-#### **Xem logs:**
-
-```bash
-# Trong terminal đang chạy expo, logs sẽ tự động hiển thị
-# Hoặc filter logs:
-npx expo start --clear
-```
-
----
-
-## 📂 Cấu trúc Mobile App
-
-```
-mobile/
-├── app/                      # Expo Router (file-based routing)
-│   ├── _layout.tsx          # Root layout
-│   ├── index.tsx            # Entry point (auth check)
-│   ├── login/               # Login modal
-│   ├── (tab)/               # Tab navigation
-│   │   ├── dashboard/       # Trang chủ
-│   │   ├── trip/            # Chuyến đi
-│   │   ├── support/         # Hỗ trợ
-│   │   ├── messages/        # Tin nhắn
-│   │   ├── profile/         # Hồ sơ
-│   │   └── account/         # Account gate
-│   ├── dashboard/           # Dashboard detail pages
-│   │   ├── promo-detail.tsx
-│   │   └── place-detail.tsx
-│   └── profile/             # Profile pages
-│       ├── register-car.tsx
-│       ├── favorites.tsx
-│       ├── addresses.tsx
-│       ├── license.tsx
-│       ├── payment.tsx
-│       ├── reviews.tsx
-│       ├── gifts.tsx
-│       └── referral.tsx
-├── components/              # Reusable components
-│   ├── Section.tsx         # Section với auto-scroll
-│   ├── SimpleHeader.tsx    # Header với back button
-│   └── RequireLoginButton.tsx
-├── hooks/                   # Custom hooks
-├── context/                 # Context (Auth, Theme...)
-├── mocks/                   # Mock data (centralized)
-│   └── mockData.ts         # Tất cả mock data
-├── types/                   # TypeScript types
-├── utils/                   # Utilities & theme
-└── assets/                  # Images, fonts
-
-```
-
----
-
-## 🎯 Tính năng Mobile App
-
-### 🔐 Authentication
-
-- Login modal với skip option
-- Auth context (token-based)
-- Protected routes
-
-### 🏠 Dashboard
-
-- User card (avatar, name, points)
-- Car type toggle (tự lái / có tài xế)
-- Location & time picker
-- Search cars với auth check
-- Khuyến mãi hot (có detail page)
-- Địa điểm nổi bật (có detail page)
-- About us & Insurance sections
-
-### 👤 Profile
-
-- 8 menu items với detail pages:
-  - Đăng ký cho thuê xe
-  - Xe yêu thích
-  - Địa chỉ của tôi
-  - Giấy phép lái xe
-  - Thẻ thanh toán
-  - Đánh giá từ chủ xe
-  - Quà tặng
-  - Giới thiệu bạn bè
-
-### 💬 Messages
-
-- Inbox UI
-- Protected với RequireLoginButton
-- Message list với avatars & timestamps
-
-### 🆘 Support
-
-- Hotline bảo hiểm (call integration)
-- Hướng dẫn
-- Thông tin công ty
-
----
-
-## 🔧 Scripts hữu ích
-
-```bash
-# Khởi động dev server
 npm start
-
-# Clear cache và start
-npm run start:clear
-
-# Type checking
-npm run typecheck
-
-# Lint
-npm run lint
-
-# Build production
-npm run build
-
-# Cài package mới
-npx expo install <package-name>
 ```
 
 ---
 
-## 📖 Tài liệu thêm
+## 🐳 Docker
 
-- [MOBILE_DESIGN_SYSTEM.md](FE/mobile/MOBILE_DESIGN_SYSTEM.md) - Theme system
-- [PROFILE_FEATURES.md](FE/mobile/PROFILE_FEATURES.md) - Profile pages
-- [DASHBOARD_DETAILS.md](FE/mobile/DASHBOARD_DETAILS.md) - Dashboard details
-- [SIMPLIFIED_DETAILS.md](FE/mobile/SIMPLIFIED_DETAILS.md) - SimpleHeader component
-
----
-
-## 🐛 Troubleshooting
-
-### App không load?
+Xem hướng dẫn chi tiết tại **[DOCKER_GUIDE.md](./DOCKER_GUIDE.md)** – build image, push lên AWS ECR, chạy production.
 
 ```bash
-# Clear cache
-npx expo start --clear
+# Backend
+cd BE && docker build -t evrental-backend:latest .
 
-# Reset Metro bundler
-npx expo start --reset-cache
-```
-
-### Port đã được sử dụng?
-
-```bash
-# Kill process trên port 8081
-npx kill-port 8081
-
-# Hoặc dùng port khác
-npx expo start --port 8082
-```
-
-### Lỗi TypeScript?
-
-```bash
-# Check types
-npm run typecheck
-
-# Restart TypeScript server trong VS Code
-Cmd/Ctrl + Shift + P → "TypeScript: Restart TS Server"
+# Frontend Web
+cd FE/aws-project && docker build -t evrental-frontend:latest .
 ```
 
 ---
 
-## 👥 Đóng góp
+## ☁️ Kiến trúc AWS
 
-Mọi đóng góp đều được chào đón! Tạo Pull Request hoặc Issue trên GitHub.
+Hệ thống triển khai trên AWS (Singapore) với các thành phần:
+
+| Thành phần | Dịch vụ AWS |
+|------------|-------------|
+| CDN & Bảo mật | CloudFront, WAF, ACM |
+| Auth | Cognito |
+| API | API Gateway, Private Link |
+| Compute | ECS Fargate, Lambda |
+| Database | Aurora RDS, ElastiCache (Valkey) |
+| Storage | S3 (web-static, uploads) |
+| AI/ML | Textract, Rekognition, Bedrock |
+| Location | AWS Location Service |
+
+![VoltGo Architecture](./voltgo-architecture.png)
 
 ---
 
-**EV-Station-based-Rental-System** – Giải pháp thuê xe điện hiện đại! 🚗⚡
+## ⚙️ Biến môi trường (Backend)
 
+| Biến | Mô tả |
+|------|-------|
+| `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB_NAME` | PostgreSQL |
+| `REDIS_HOST`, `REDIS_PORT` | Redis |
+| `AWS_COGNITO_*` | Cognito User Pool |
+| `AWS_ACCESS_KEY`, `AWS_SECRET_KEY` | AWS IAM |
+| `AWS_S3_BUCKET_NAME` | S3 bucket |
+| `MOMO_*` | MoMo payment config |
 
-- init sql:   Get-Content init.sql | docker exec -i evrental-postgres psql -U postgres -d vehicle_rental
+Xem thêm file mẫu: `.vscode/launch.json.example`
+
+---
+
+## 📄 API Documentation
+
+- **Swagger UI**: `http://localhost:8080/swagger-ui.html`
+- **OpenAPI JSON**: `http://localhost:8080/v3/api-docs`
+
+---
+
+## 📜 License
+
+Dự án này phục vụ mục đích học tập và nghiên cứu.
+
+---
+
+<div align="center">
+
+**VoltGo** – Thuê xe điện, trải nghiệm hiện đại ⚡
+
+</div>
